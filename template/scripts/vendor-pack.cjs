@@ -1,10 +1,10 @@
-// Makes the print pack for a client's QR + NFC standee (send it to the manufacturer).
+// Makes the print pack for a client's QR standee (send it to the manufacturer).
 // Usage (needs Playwright with Chromium):
 //   node scripts/vendor-pack.cjs <live-url> "<Shop Name>" [slug]
 //   e.g. node scripts/vendor-pack.cjs https://sharmasweets.thegrowthstep.workers.dev/ "Sharma Sweets"
 // The live site must already be deployed: the pack is rendered from its /qr.html.
 // Output: print/<Shop-Name>-vendor-pack.zip with 4x4 and 4x6 inch PDFs (exact and 3 mm bleed),
-// previews, the QR as SVG and 1200 px PNG, and LINK-for-QR-and-NFC.txt.
+// previews, the QR as SVG and 1200 px PNG, and LINK-for-QR.txt.
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 
@@ -31,7 +31,7 @@ const q = (extra) => `${origin}/qr.html?${slug ? `b=${encodeURIComponent(slug)}&
   };
   for (const size of ["4x4", "4x6"]) for (const bleed of [0, 1]) {
     const pg = await b.newPage({ viewport: { width: 900, height: 1000 }, deviceScaleFactor: 3 });
-    await pg.goto(q(`&nfc=1&size=${size}${bleed ? "&bleed=1" : ""}`));
+    await pg.goto(q(`&size=${size}${bleed ? "&bleed=1" : ""}`));
     await ready(pg);
     await pg.emulateMedia({ media: "print" });
     const m = await pg.evaluate(() => { const px = 96 / 25.4, r = (s) => document.querySelector(s).getBoundingClientRect(), c = document.getElementById("card");
@@ -50,18 +50,15 @@ const q = (extra) => `${origin}/qr.html?${slug ? `b=${encodeURIComponent(slug)}&
   await pg.addStyleTag({ content: "#q svg{width:100%;height:100%;display:block}" });
   await pg.locator("#q").screenshot({ path: path.join(dir, `${name}-QR-1200px.png`) });
   await b.close();
-  fs.writeFileSync(path.join(dir, "LINK-for-QR-and-NFC.txt"),
+  fs.writeFileSync(path.join(dir, "LINK-for-QR.txt"),
 `${shop}
 
-Put this exact link in the QR code AND write it on the NFC tag:
+Put this exact link in the QR code:
 ${link}
 
 - Use a static QR with this link directly. No dynamic QR, short links or redirects.
-- NFC: NTAG213 or NTAG215 (use an on-metal tag if the stand is metal). Write one URL record
-  with the link above, test it by tapping, then lock the tag.
 - Files: *-exact-size.pdf = trim size. *-with-3mm-bleed.pdf = background extends 3 mm past
   the cut line on every side.
-- The dashed circle marks where the NFC tag goes (about 30 mm on 4x6, 28 mm on 4x4).
 - Please send one sample before bulk production.
 `);
   const zip = path.join(root, `${name}-vendor-pack.zip`);

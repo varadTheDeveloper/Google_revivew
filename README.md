@@ -1,7 +1,7 @@
 # Google review sites — how we make them
 
 This is The Growth Step's master copy for **custom review sites (Option C)**: the
-page a customer opens after scanning the QR code or tapping the NFC on a shop's standee.
+page a customer opens after scanning the QR code on a shop's standee.
 
 - **`template/`** is the working site. Every new client starts as a copy of it.
 - **`CLAUDE.md`** is the full step-by-step guide. Claude reads it automatically, so in a new
@@ -24,7 +24,7 @@ page a customer opens after scanning the QR code or tapping the NFC on a shop's 
 3. Tests it on a phone-size screen.
 4. Puts it online on Cloudflare (free, allowed for business use).
 5. Makes the print files for the manufacturer: 4×4 and 4×6 inch standees with the QR code,
-   the link for the NFC chip, and instructions.
+   the link, and instructions. (QR only, no NFC, for new sites.)
 
 ## What the customer sees
 

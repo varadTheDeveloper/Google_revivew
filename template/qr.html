@@ -26,15 +26,6 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
 .stars{margin-top:1%;color:var(--accent-2);font-size:clamp(18px,5vw,26px);letter-spacing:.15em}
 .codes{margin-top:5%;width:100%;display:flex;align-items:center;justify-content:center;gap:4%}
 .qr{padding:3.5%;background:#fff;border-radius:14px;border:2px solid var(--accent-2);width:46%;aspect-ratio:1;flex:none}
-.codes .or{display:none;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(14px,3.6vw,20px);color:var(--muted)}
-/* NFC spot: the dashed circle is the sticker's place. About 31 mm across when printed on A5, which fits 25-30 mm round NFC stickers. */
-.nfc{display:none;flex-direction:column;align-items:center;gap:6px;width:26%;flex:none}
-.nfc .spot{width:100%;aspect-ratio:1;border-radius:50%;border:2px dashed var(--accent-2);display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent-2) 8%,transparent)}
-.nfc .spot svg{width:46%;height:auto}
-.nfc b{font-size:clamp(9px,2.4vw,12.5px);color:var(--accent);line-height:1.2}
-.nfc small{font-size:clamp(7px,1.8vw,9.5px);letter-spacing:.2em;color:var(--muted)}
-.with-nfc .qr{width:42%}
-.with-nfc .codes .or,.with-nfc .nfc{display:flex}
 .qr svg{width:100%;height:auto;display:block}
 .steps{margin-top:6%;display:flex;gap:5%;justify-content:center;font-size:clamp(9px,2.3vw,12px);color:var(--muted);line-height:1.35}
 .steps div{flex:1;max-width:30%}
@@ -44,11 +35,7 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
 .cta-line{display:none}
 [data-size] .card{aspect-ratio:auto;border:0;border-radius:0;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
 [data-size] .codes{gap:3mm}
-[data-size] .with-nfc .qr,[data-size] .qr{padding:2.2mm;border-radius:2.5mm;border-width:1.5px}
-[data-size] .codes .or{font-size:10pt}
-[data-size] .nfc{gap:1.2mm}
-[data-size] .nfc b{font-size:7.5pt}
-[data-size] .nfc small{font-size:5.5pt}
+[data-size] .qr{padding:2.2mm;border-radius:2.5mm;border-width:1.5px}
 [data-size] .url{font-size:5.5pt}
 [data-size] .card::before{inset:3.5mm;border-radius:2.5mm}
 [data-size="4x6"] .card{width:101.6mm;height:152.4mm;padding:9mm 7mm 6.5mm}
@@ -58,8 +45,7 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
 [data-size="4x6"] .ask{font-size:19pt}
 [data-size="4x6"] .stars{font-size:13pt;margin-top:.5mm}
 [data-size="4x6"] .codes{margin-top:5mm}
-[data-size="4x6"] .qr,[data-size="4x6"] .with-nfc .qr{width:44mm}
-[data-size="4x6"] .nfc{width:30mm}
+[data-size="4x6"] .qr{width:44mm}
 [data-size="4x6"] .steps{margin-top:7mm;font-size:8pt;margin-bottom:auto}
 [data-size="4x6"] .ask{margin-top:auto}  /* centre the middle block between logo and link */
 [data-size="4x4"] .card{width:101.6mm;height:101.6mm;padding:6.5mm 6mm 5mm}
@@ -69,8 +55,7 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
 [data-size="4x4"] .ask{font-size:13pt;margin-top:2.5mm}
 [data-size="4x4"] .stars{font-size:10pt}
 [data-size="4x4"] .codes{margin-top:2.5mm}
-[data-size="4x4"] .qr,[data-size="4x4"] .with-nfc .qr{width:36mm}
-[data-size="4x4"] .nfc{width:28mm}
+[data-size="4x4"] .qr{width:36mm}
 [data-size="4x4"] .steps{display:none}
 [data-size="4x4"] .cta-line{display:block;margin-top:2.5mm;font-size:7pt;color:var(--muted);letter-spacing:.04em}
 /* 3 mm bleed (?bleed=1): background runs 3 mm past the cut line on every side. */
@@ -89,7 +74,6 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
 <div class="tools">
   <input id="url" aria-label="Review page link" placeholder="Review page link">
   <button id="go">Update QR</button>
-  <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="nfcToggle" style="min-width:0;flex:none"> NFC tap spot</label>
   <select id="size" aria-label="Size" style="padding:8px;border-radius:8px;border:1px solid #ccc;font:inherit">
     <option value="">A5</option><option value="4x6">4×6 in</option><option value="4x4">4×4 in</option>
   </select>
@@ -104,12 +88,6 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
   <div class="stars">★★★★★</div>
   <div class="codes">
     <div class="qr" id="qr"></div>
-    <span class="or">or</span>
-    <div class="nfc" aria-label="Tap your phone here (NFC)">
-      <div class="spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="7" height="13" rx="1.5"/><path d="M14 9a4 4 0 0 1 0 6"/><path d="M17 6.5a8 8 0 0 1 0 11"/><path d="M20 4a12 12 0 0 1 0 16"/></svg></div>
-      <b>Tap phone here</b>
-      <small>NFC</small>
-    </div>
   </div>
   <div class="steps">
     <div><b>1</b><span id="step1">Scan</span></div>
@@ -139,7 +117,6 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
   }
   document.getElementById("go").onclick = draw;
 
-  // NFC tap spot: ?nfc=1 or the checkbox. Write the same link onto the NFC sticker.
   // Print size and bleed: ?size=4x4|4x6 (default A5), ?bleed=1 adds 3 mm on every side.
   var params = new URLSearchParams(location.search);
   var SIZES = { "": [148, 210], "4x6": [101.6, 152.4], "4x4": [101.6, 101.6] };
@@ -158,16 +135,6 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
   if (params.get("bleed") === "1") document.documentElement.setAttribute("data-bleed", "");
   setSize(params.get("size") || "");
   sizeSel.onchange = function () { setSize(sizeSel.value); };
-
-  var nfcBox = document.getElementById("nfcToggle");
-  function setNfc(on) {
-    document.getElementById("card").classList.toggle("with-nfc", on);
-    document.getElementById("step1").textContent = on ? "Scan or tap" : "Scan";
-    document.getElementById("ctaLine").textContent = on ? "Scan or tap to leave a review" : "Scan to leave a review";
-  }
-  nfcBox.checked = new URLSearchParams(location.search).get("nfc") === "1";
-  nfcBox.onchange = function () { setNfc(nfcBox.checked); };
-  setNfc(nfcBox.checked);
 
   if (!/^[a-z0-9-]{1,60}$/.test(slug)) { draw(); return; }
   fetch("businesses/" + slug + ".json").then(function (r) { return r.json(); }).then(function (b) {

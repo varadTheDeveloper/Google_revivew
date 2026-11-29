@@ -1,7 +1,7 @@
 # Custom Google review sites (Option C): playbook for Claude
 
 This repo is the master copy and the instructions for building a **custom review site** for a
-client of **The Growth Step** (a small agency in Maharashtra, India, that sells QR + NFC
+client of **The Growth Step** (a small agency in Maharashtra, India, that sells QR
 "review us on Google" standees to local shops). When the user says something like
 "make a custom site for this shop: <Google Maps link>, <phone>, <Instagram>", follow this file.
 
@@ -26,7 +26,7 @@ admin, activate the card with **Custom page (C)** and the C site's link.
 
 ## What the page does
 
-1. Customer scans the QR or taps the NFC on the standee and lands on the shop's page.
+1. Customer scans the QR on the standee and lands on the shop's page.
 2. Taps a star rating, then short phrases ("chips") about what they liked or didn't.
 3. Gets a draft review built only from their own choices (template composer in the browser;
    optional AI rewording with Claude if an API key is set). They can edit it or get another wording.
@@ -140,14 +140,15 @@ npm install --no-save playwright && npx playwright install chromium   # first ti
 npm run vendor -- https://<name>.thegrowthstep.workers.dev/ "<Shop Name>"
 ```
 This makes `print/<Shop-Name>-vendor-pack.zip`: 4×4 in and 4×6 in standee PDFs (exact size and
-3 mm bleed) from `/qr.html`, previews, the QR as SVG and 1200 px PNG, and `LINK-for-QR-and-NFC.txt`.
+3 mm bleed) from `/qr.html`, previews, the QR as SVG and 1200 px PNG, and `LINK-for-QR.txt`.
 Check that it prints no "TEXT OVERFLOWS" warning and that the QR in each PDF scans to the live link.
 
 Tell the user to tell the manufacturer:
 - Use our QR file as it is. **No dynamic QR**, no short links. The printed link must never change.
-- NFC: NTAG213/215, write the same link as a URL record, test, then lock. On-metal tag if the stand is metal.
 - Send one sample before printing in bulk.
-The standee page itself is `/qr.html` (`?nfc=1&size=4x4` or `size=4x6`, `&bleed=1`).
+The standee page itself is `/qr.html` (`?size=4x4` or `size=4x6`, `&bleed=1`).
+New sites are **QR only** (decided 29 Nov 2026): the standee has no NFC spot and the pack has no NFC
+instructions. Older clients' printed standees may still have NFC; leave those as they are.
 Don't use the Google "G" logo on print designs unless the user decides to.
 
 ## Things that went wrong before (avoid them)
@@ -173,7 +174,7 @@ assets/vendor/qrcode.js QR generator (MIT), served locally
 businesses/<slug>.json  one file per shop: everything shown on the page
 logos/                  shop logos
 config.js               which business this deployment shows
-qr.html                 printable standee (A5, 4x4, 4x6, NFC spot)
+qr.html                 printable standee (A5, 4x4, 4x6, QR only)
 api/draft.js            Vercel function for optional AI drafts
 functions/api/draft.js  same for Cloudflare; lib/review-prompt.js is shared
 worker/index.js         Cloudflare Workers entry: static files + /api/draft
