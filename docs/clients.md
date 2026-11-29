@@ -9,6 +9,7 @@ Update this table every time a site is built, moved or changed.
 | JODA Kolhapuri, Pimpri-Chinchwad | `PrasadAi` | https://pras-rust.vercel.app/?b=joda-pimpri | Vercel | `ChIJiyOvWtO5wjsR-7Hf2__WeGU` | same repo as above, second store |
 | Renuka Stamps & Printers, Narhe (Pune) | `Stamp` | https://renukastamps.thegrowthstep.workers.dev/ | Cloudflare Worker `renukastamps` | `ChIJIbXvbteVwjsRXUzWwIoLr9E` | slug `renuka-stamps`, theme steel. Old copy also on https://renukastamps.vercel.app/. An unused duplicate Worker `renukastamp` exists; delete only with the user's OK |
 | Lexauraa Law Firm, Jalna | `Lexauraa_` | not deployed yet | planned: Cloudflare Worker `lexauraa` | `ChIJLcAUzi1X2jsRDponPGalMz0` | slug `lexauraa`, theme noir, English + Hinglish, "don't share case details" |
+| Brother Men's Hub, Pundlik Nagar (Chhatrapati Sambhajinagar) | `Clothes` | not deployed yet | planned: Cloudflare Worker `brothermenshub` (agency account) | `ChIJTeOFKfGj2zsR4EVLUn2SoXU` | slug `brother-mens-hub`, theme noir + orange, English + Hinglish, phones 91464 61333 (Call/WhatsApp) and 80103 98886, QR only. Code on branch `ccr-09ac2bf6-xlomfy` |
 
 All repos are under the GitHub account `varadTheDeveloper`, branch `ccr-38ee7393-5a7f39` holds the
 latest work where it isn't merged yet. A full code backup zip (all repos with history) was given
