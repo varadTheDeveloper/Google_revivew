@@ -17,7 +17,6 @@ const starter = {
   theme,
   reviewUrl: "",
   googlePlaceId: "",
-  poweredBy: { label: "", url: "" },
   contact: { phone: "", whatsapp: "", email: "", website: "", instagram: "", facebook: "", mapsUrl: "", address: "" },
   map: { query: "", zoom: 15 },
   sections: [],

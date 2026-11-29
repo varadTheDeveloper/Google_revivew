@@ -8,7 +8,6 @@
   "reviewUrl": "",
   "googlePlaceId": "",
   "_reviewLinkNote": "EXAMPLE ONLY. Put the real Place ID here (npm run placeid -- \"<maps share link>\") and note where it came from.",
-  "poweredBy": { "label": "", "url": "" },
   "contact": {
     "phone": "+919800000000",
     "whatsapp": "919800000000",

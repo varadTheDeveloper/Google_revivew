@@ -320,12 +320,6 @@
       $("stories").appendChild(el);
     });
 
-    if (biz.poweredBy && biz.poweredBy.label) {
-      var p = $("powered"); p.classList.remove("hidden"); p.textContent = "Powered by ";
-      var l = document.createElement(biz.poweredBy.url ? "a" : "span"); l.textContent = biz.poweredBy.label;
-      if (biz.poweredBy.url) { l.href = biz.poweredBy.url; l.target = "_blank"; l.rel = "noopener"; }
-      p.appendChild(l);
-    }
   }
 
   function vEsc(s) { return String(s || "").replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n"); }
