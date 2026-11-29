@@ -1,0 +1,22 @@
+# Custom sites built so far (Option C)
+
+Update this table every time a site is built, moved or changed.
+
+| Client | GitHub repo | Live site | Host | Place ID | Notes |
+|---|---|---|---|---|---|
+| KISNA Diamond & Gold Jewellery, Jalna | `Automation-` | https://kisna-jalna-review.vercel.app/ | Vercel | `ChIJxeuqZmZZ2jsROGIrhbrqlYU` | slug `kisna-jalna`, theme ivory, phone +91 82087 96613 |
+| JODA Kolhapuri, Bajirao Road (Pune) | `PrasadAi` | https://pras-rust.vercel.app/ | Vercel | `ChIJkRrfWWTBwjsRIzIasaCESTQ` | slug `joda-bajirao-road`, theme leather, phone +91 70208 61805 |
+| JODA Kolhapuri, Pimpri-Chinchwad | `PrasadAi` | https://pras-rust.vercel.app/?b=joda-pimpri | Vercel | `ChIJiyOvWtO5wjsR-7Hf2__WeGU` | same repo as above, second store |
+| Renuka Stamps & Printers, Narhe (Pune) | `Stamp` | https://renukastamps.thegrowthstep.workers.dev/ | Cloudflare Worker `renukastamps` | `ChIJIbXvbteVwjsRXUzWwIoLr9E` | slug `renuka-stamps`, theme steel. Old copy also on https://renukastamps.vercel.app/. An unused duplicate Worker `renukastamp` exists; delete only with the user's OK |
+| Lexauraa Law Firm, Jalna | `Lexauraa_` | not deployed yet | planned: Cloudflare Worker `lexauraa` | `ChIJLcAUzi1X2jsRDponPGalMz0` | slug `lexauraa`, theme noir, English + Hinglish, "don't share case details" |
+
+All repos are under the GitHub account `varadTheDeveloper`, branch `ccr-38ee7393-5a7f39` holds the
+latest work where it isn't merged yet. A full code backup zip (all repos with history) was given
+to the user on 28 Nov 2026 while the GitHub account was flagged.
+
+## Ready-made cards (Option B), for reference
+
+Repo `review-cards`, live at https://go.thegrowthstep.workers.dev (admin at `/admin`, PIN known
+to the user; never write it in a repo). Cloudflare Worker `go` + D1 database `review-cards`.
+First batch: cards 0001–0010 (0001–0005 white, 0006–0010 black, "Review & Connect" design).
+The B page footer says "by The Growth Step · 82371 73149" (WhatsApp link). No UPI on any page.

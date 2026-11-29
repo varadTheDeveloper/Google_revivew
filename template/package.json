@@ -1,0 +1,21 @@
+{
+  "name": "google-review-page",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "QR review page for local shops: customers rate, pick what they liked, get a draft in their own words, and post it on Google.",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "check": "node scripts/check-config.mjs",
+    "new": "node scripts/new-business.mjs",
+    "placeid": "node scripts/place-id.mjs",
+    "build:cf": "node scripts/build-static.mjs",
+    "vendor": "node scripts/vendor-pack.cjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
