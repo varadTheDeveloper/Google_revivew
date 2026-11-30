@@ -34,9 +34,6 @@ admin, activate the card with **Custom page (C)** and the C site's link.
    from their choices (template composer in the browser; optional AI rewording with Claude if an
    API key is set), and rewrites when they change a pick or language, unless they edited it.
    A floating "Your review is ready ↓" button appears until the draft is on screen.
-   Customers who don't want a draft tap the text link "Rather write it yourself? Go to Google
-   directly" at the bottom of the rating card (kept away from the stars and chips so it isn't
-   tapped by accident), which opens Google's review box directly and copies nothing.
 4. **Post on Google** copies the text and opens Google's review box for that shop
    (`https://search.google.com/local/writereview?placeid=<Place ID>`). They paste and post.
 5. Below: WhatsApp, Call, Instagram, Facebook, website, Save contact, address, embedded map,
@@ -51,6 +48,13 @@ Rules that keep this honest. Never break them, even if asked:
 - Chips must include `bad` options too, so unhappy customers can say so.
 - Only put facts on the page that the client confirmed or that are on their own website or
   Google listing. For lawyers and doctors: remind customers not to share case or health details.
+
+### On hold (don't build unless the user asks)
+
+- A "write it yourself, go straight to Google" link on the page, for customers who don't want a
+  draft. Tried under the stars (risk of accidental taps), then as a text link at the bottom of
+  the rating card. The user wants to rethink where and whether to show it. Earlier version:
+  commit `fb249e8` in this repo.
 
 ## What to ask the user for
 
