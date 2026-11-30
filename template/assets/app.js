@@ -7,8 +7,8 @@
       badge: "Leave a Google review",
       howWas: "How was your visit?",
       tapStars: "Tap a star to start",
-      needStar: "First tap a star to rate your visit",
-      needPick: "Pick at least one thing you liked or didn't",
+      pickHint: "Tap a star and what you liked. Your review appears below.",
+      ready: "Your review is ready",
       stars: ["", "Poor", "Below average", "Okay", "Good", "Excellent"],
       shoppedFor: "What did you shop for?",
       optional: "(optional)",
@@ -16,7 +16,6 @@
       likedLow: "Anything that went well?",
       better: "What could be better?",
       anyImprove: "Anything we could do better?",
-      write: "Write my review",
       writing: "Writing your review…",
       yourReview: "Your review",
       editFree: "It's yours: edit anything before you post",
@@ -41,8 +40,8 @@
       badge: "Google review dein",
       howWas: "Aapka visit kaisa raha?",
       tapStars: "Shuru karne ke liye star tap karein",
-      needStar: "Pehle star tap karke rating dein",
-      needPick: "Kam se kam ek cheez chunein",
+      pickHint: "Star aur pasand ki cheez tap karein. Review neeche ban jayega.",
+      ready: "Aapka review taiyaar hai",
       stars: ["", "Kharab", "Theek nahi", "Theek-thaak", "Achha", "Bahut badhiya"],
       shoppedFor: "Aapne kya dekha / kharida?",
       optional: "(optional)",
@@ -50,7 +49,6 @@
       likedLow: "Kuch achha bhi laga?",
       better: "Kya behtar ho sakta hai?",
       anyImprove: "Kuch sudhaar ka suggestion?",
-      write: "Mera review likhein",
       writing: "Review likh rahe hain…",
       yourReview: "Aapka review",
       editFree: "Yeh aapka hai: post se pehle kuch bhi badal sakte hain",
@@ -263,12 +261,41 @@
     });
   }
 
+  // No "Write" button: the draft writes itself once there's a star and at least one pick,
+  // and rewrites when they change something, unless they've edited the text themselves.
+  var draftTimer = null;
   function updateWrite() {
-    // The button stays tappable so it can tell the customer what's missing.
     var ok = S.rating && (S.good.length || S.bad.length);
-    $("write").disabled = false;
-    $("write").classList.toggle("dim", !ok);
-    $("write").setAttribute("aria-disabled", ok ? "false" : "true");
+    var panel = $("draftPanel");
+    $("pickHint").hidden = !!ok && !panel.classList.contains("hidden");
+    clearTimeout(draftTimer);
+    if (!ok) {
+      if (!panel.classList.contains("hidden") && !S.dirty) { ++genToken; stopTyping(); panel.classList.add("hidden"); showReady(false); $("pickHint").hidden = false; }
+      return;
+    }
+    if (S.dirty) return;
+    draftTimer = setTimeout(function () {
+      var first = panel.classList.contains("hidden");
+      if (first) S.variant = Math.floor(Math.random() * 100000); // random start: two customers with the same taps get different wording
+      generate(false);
+      $("pickHint").hidden = true;
+      if (first) { panel.classList.add("reveal"); showReady(true); }
+    }, S.ai === false ? 200 : 700);
+  }
+
+  // Floating "Your review is ready" button until the draft is on screen.
+  var readyObs = null;
+  function showReady(on) {
+    var pill = $("readyPill"), panel = $("draftPanel");
+    if (!on) { pill.classList.remove("show"); return; }
+    if (!readyObs && "IntersectionObserver" in window) {
+      readyObs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { pill.classList.toggle("show", !e.isIntersecting && !panel.classList.contains("hidden") && e.boundingClientRect.top > 0); });
+      }, { threshold: 0.25 });
+      readyObs.observe(panel);
+    }
+    var r = panel.getBoundingClientRect();
+    pill.classList.toggle("show", r.top > innerHeight * 0.8);
   }
 
   // ---------- footer ----------
@@ -362,14 +389,10 @@
       translate();
       if (!$("draftPanel").classList.contains("hidden") && !S.dirty) generate();
     });
-    $("write").addEventListener("click", function () {
-      if (!S.rating) {
-        var st = $("stars"); st.scrollIntoView({ behavior: "smooth", block: "center" });
-        st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake");
-        return toast(t("needStar"));
-      }
-      if (!(S.good.length || S.bad.length)) return toast(t("needPick"));
-      S.variant = Math.floor(Math.random() * 100000); generate(true); }); // random start: two customers with the same taps get different wording
+    $("readyPill").addEventListener("click", function () {
+      this.classList.remove("show");
+      $("draftPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     $("again").addEventListener("click", function () { S.variant++; generate(); });
     $("draft").addEventListener("input", function () { S.dirty = true; countWords(); resetPost(); });
     $("post").addEventListener("click", post);

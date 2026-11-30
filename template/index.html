@@ -163,9 +163,13 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 
 .hidden{display:none!important}
 .reveal{animation:rise .45s ease both}
-.cta.dim{opacity:.55}
-.stars.shake{animation:shake .5s ease}
-@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.pick-hint{margin:16px 0 0;text-align:center;font-size:13.5px;font-weight:600;color:var(--accent)}
+.ready-pill{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:65;
+  display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:700 15px 'Jost',sans-serif;color:#fff;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 12px 28px -10px rgba(0,0,0,.45);transition:all .3s ease;white-space:nowrap}
+.ready-pill.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.ready-pill span{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+[data-theme="noir"] .ready-pill{color:#1a1408}
 
 /* ---------- footer ---------- */
 .foot{width:100%;text-align:center;animation:rise .7s .16s ease both}
@@ -210,6 +214,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="ready-pill" id="readyPill" type="button"><b data-t="ready"></b> <span aria-hidden="true">↓</span></button>
 
 <template id="tpl">
   <header class="brand">
@@ -248,10 +253,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
         <button data-l="hi" aria-pressed="false" id="langHi" class="hidden">हिंदी</button>
       </div>
 
-      <button class="cta" id="write" disabled>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        <span data-t="write"></span>
-      </button>
+      <p class="pick-hint" id="pickHint" data-t="pickHint"></p>
     </div>
   </section>
 

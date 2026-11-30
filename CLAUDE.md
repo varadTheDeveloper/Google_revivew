@@ -29,9 +29,11 @@ admin, activate the card with **Custom page (C)** and the C site's link.
 1. Customer scans the QR or taps the NFC on the standee and lands on the shop's page.
 2. Taps a star rating and short phrases ("chips") about what they liked or didn't. The rating card
    is highlighted (badge, waving stars, "Tap a star to start") and all chips are visible from the start,
-   before any star is tapped. "Write my review" explains what's missing (star or a pick) if tapped too early.
-3. Gets a draft review built only from their own choices (template composer in the browser;
-   optional AI rewording with Claude if an API key is set). They can edit it or get another wording.
+   before any star is tapped. There is no "Write" button and no free-text box.
+3. As soon as there's a star and at least one pick, a draft review writes itself below, built only
+   from their choices (template composer in the browser; optional AI rewording with Claude if an
+   API key is set), and rewrites when they change a pick or language, unless they edited it.
+   A floating "Your review is ready ↓" button appears until the draft is on screen.
 4. **Post on Google** copies the text and opens Google's review box for that shop
    (`https://search.google.com/local/writereview?placeid=<Place ID>`). They paste and post.
 5. Below: WhatsApp, Call, Instagram, Facebook, website, Save contact, address, embedded map,
