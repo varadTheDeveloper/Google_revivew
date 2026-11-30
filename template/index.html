@@ -106,11 +106,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .rate-panel{border:2px solid var(--accent-2);box-shadow:0 0 0 5px var(--accent-soft),var(--shadow)}
 .rate-badge{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:-6px auto 10px;padding:6px 14px;border-radius:999px;background:var(--star-on);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .rate-badge svg{width:14px;height:14px;fill:currentColor}
-.steps3{list-style:none;display:flex;justify-content:center;gap:6px;margin:10px 0 0;padding:0;flex-wrap:wrap}
-.steps3 li{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink-3);padding:4px 9px 4px 4px;border-radius:999px;border:1px solid var(--line)}
-.steps3 b{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--accent-soft);color:var(--accent)}
-.steps3 li.on{color:var(--ink);border-color:var(--accent-2)}
-.steps3 li.on b{background:var(--star-on);color:#fff}
 .tap-hint{margin-top:8px;text-align:center;font-size:15px;font-weight:700;color:var(--accent)}
 .tap-hint span:first-child{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
 .rate-panel:not(.rated) .star svg{animation:wave 3.2s ease-in-out infinite}
@@ -118,7 +113,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .rate-panel:not(.rated) .star:nth-child(4) svg{animation-delay:.36s}.rate-panel:not(.rated) .star:nth-child(5) svg{animation-delay:.48s}
 .rate-panel.rated .tap-hint{display:none}
 .rate-panel:not(.rated) .star-word{display:none}
-[data-theme="noir"] .rate-badge,[data-theme="noir"] .steps3 li.on b{color:#1a1408}
+[data-theme="noir"] .rate-badge{color:#1a1408}
 @keyframes wave{0%,70%,100%{transform:none}78%{transform:translateY(-5px) scale(1.08)}86%{transform:none}}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.rate-panel .star svg,.tap-hint span:first-child{animation:none!important}}
@@ -228,11 +223,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
   <section class="panel rate-panel" id="ratePanel" aria-labelledby="qRate">
     <div class="rate-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z"/></svg><span data-t="badge"></span></div>
     <h2 class="q" id="qRate" data-t="howWas"></h2>
-    <ol class="steps3" aria-label="Steps">
-      <li class="on"><b>1</b><span data-t="step1"></span></li>
-      <li><b>2</b><span data-t="step2"></span></li>
-      <li><b>3</b><span data-t="step3"></span></li>
-    </ol>
     <div class="stars" id="stars" role="radiogroup" aria-labelledby="qRate"></div>
     <p class="tap-hint" id="tapHint"><span aria-hidden="true">👆</span> <span data-t="tapStars"></span></p>
     <div class="star-word" id="starWord" aria-live="polite"></div>

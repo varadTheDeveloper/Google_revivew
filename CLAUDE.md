@@ -28,7 +28,7 @@ admin, activate the card with **Custom page (C)** and the C site's link.
 
 1. Customer scans the QR or taps the NFC on the standee and lands on the shop's page.
 2. Taps a star rating and short phrases ("chips") about what they liked or didn't. The rating card
-   is highlighted (badge, 1-2-3 steps, waving stars) and all chips are visible from the start,
+   is highlighted (badge, waving stars, "Tap a star to start") and all chips are visible from the start,
    before any star is tapped. "Write my review" explains what's missing (star or a pick) if tapped too early.
 3. Gets a draft review built only from their own choices (template composer in the browser;
    optional AI rewording with Claude if an API key is set). They can edit it or get another wording.
@@ -159,6 +159,7 @@ Don't use the Google "G" logo on print designs unless the user decides to.
   `0x...:0x...` in it works too.
 - Worker names must be lowercase (`change-me-client-name` style), or Wrangler refuses the config.
 - The Worker name in the dashboard and `wrangler.jsonc` must match, or deploys go to a new Worker.
+- Don't put numbers (1, 2, 3) near the stars: customers read them as star ratings.
 - Changes for one client must never be copied into other clients' repos unless the user asks.
 - Keep each change small and confirm what the user asked; when unsure which client, ask.
 - The GitHub account `varadTheDeveloper` was flagged by GitHub on 28 Nov 2026, which blocked all

@@ -6,7 +6,6 @@
     en: {
       badge: "Leave a Google review",
       howWas: "How was your visit?",
-      step1: "Rate", step2: "Pick", step3: "Post on Google",
       tapStars: "Tap a star to start",
       needStar: "First tap a star to rate your visit",
       needPick: "Pick at least one thing you liked or didn't",
@@ -41,7 +40,6 @@
     hinglish: {
       badge: "Google review dein",
       howWas: "Aapka visit kaisa raha?",
-      step1: "Rating", step2: "Choose", step3: "Google par post",
       tapStars: "Shuru karne ke liye star tap karein",
       needStar: "Pehle star tap karke rating dein",
       needPick: "Kam se kam ek cheez chunein",
@@ -196,7 +194,6 @@
     var first = !S.rating;
     S.rating = v;
     $("ratePanel").classList.add("rated");
-    var st = document.querySelectorAll(".steps3 li"); if (st[1]) { st[0].classList.remove("on"); st[1].classList.add("on"); }
     var wrap = $("stars");
     wrap.classList.remove("pop"); void wrap.offsetWidth; wrap.classList.add("pop");
     wrap.querySelectorAll(".star").forEach(function (s) {
@@ -399,7 +396,6 @@
     var my = ++genToken, p = payload();
     var panel = $("draftPanel"), box = $("draft"), againBtn = $("again");
     panel.classList.remove("hidden");
-    document.querySelectorAll(".steps3 li").forEach(function (li, i) { li.classList.toggle("on", i === 2); });
     if (scroll) { panel.classList.add("reveal"); setTimeout(function () { panel.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
     $("owner").classList.toggle("hidden", !(S.rating <= 3 && biz.contact && biz.contact.whatsapp));
     stopTyping(); box.value = ""; box.placeholder = t("writing"); box.readOnly = true;
