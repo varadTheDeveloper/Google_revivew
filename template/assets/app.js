@@ -8,6 +8,8 @@
       howWas: "How was your visit?",
       step1: "Rate", step2: "Pick", step3: "Post on Google",
       tapStars: "Tap a star to start",
+      needStar: "First tap a star to rate your visit",
+      needPick: "Pick at least one thing, or write a few words",
       stars: ["", "Poor", "Below average", "Okay", "Good", "Excellent"],
       shoppedFor: "What did you shop for?",
       optional: "(optional)",
@@ -43,6 +45,8 @@
       howWas: "Aapka visit kaisa raha?",
       step1: "Rating", step2: "Choose", step3: "Google par post",
       tapStars: "Shuru karne ke liye star tap karein",
+      needStar: "Pehle star tap karke rating dein",
+      needPick: "Kam se kam ek cheez chunein, ya kuch shabd likhein",
       stars: ["", "Kharab", "Theek nahi", "Theek-thaak", "Achha", "Bahut badhiya"],
       shoppedFor: "Aapne kya dekha / kharida?",
       optional: "(optional)",
@@ -149,6 +153,8 @@
 
     buildStars();
     buildCats();
+    buildAspects();   // show what they shopped for / what stood out straight away, before any star is tapped
+    updateWrite();
     buildFooter();
     bind();
     translate();
@@ -204,7 +210,6 @@
       s.setAttribute("aria-checked", +s.dataset.v === v ? "true" : "false");
       s.tabIndex = +s.dataset.v === v ? 0 : -1;
     });
-    if (first) { $("details").classList.remove("hidden"); $("details").classList.add("reveal"); }
     if (v <= 3) S.showBad = true;
     buildAspects();
     translate();
@@ -267,8 +272,11 @@
   }
 
   function updateWrite() {
+    // The button stays tappable so it can tell the customer what's missing.
     var ok = S.rating && (S.good.length || S.bad.length || $("note").value.trim());
-    $("write").disabled = !ok;
+    $("write").disabled = false;
+    $("write").classList.toggle("dim", !ok);
+    $("write").setAttribute("aria-disabled", ok ? "false" : "true");
   }
 
   // ---------- footer ----------
@@ -363,7 +371,14 @@
       translate();
       if (!$("draftPanel").classList.contains("hidden") && !S.dirty) generate();
     });
-    $("write").addEventListener("click", function () { S.variant = Math.floor(Math.random() * 100000); generate(true); }); // random start: two customers with the same taps get different wording
+    $("write").addEventListener("click", function () {
+      if (!S.rating) {
+        var st = $("stars"); st.scrollIntoView({ behavior: "smooth", block: "center" });
+        st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake");
+        return toast(t("needStar"));
+      }
+      if (!(S.good.length || S.bad.length || $("note").value.trim())) return toast(t("needPick"));
+      S.variant = Math.floor(Math.random() * 100000); generate(true); }); // random start: two customers with the same taps get different wording
     $("again").addEventListener("click", function () { S.variant++; generate(); });
     $("draft").addEventListener("input", function () { S.dirty = true; countWords(); resetPost(); });
     $("post").addEventListener("click", post);

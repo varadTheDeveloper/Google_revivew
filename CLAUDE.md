@@ -27,7 +27,9 @@ admin, activate the card with **Custom page (C)** and the C site's link.
 ## What the page does
 
 1. Customer scans the QR or taps the NFC on the standee and lands on the shop's page.
-2. Taps a star rating, then short phrases ("chips") about what they liked or didn't.
+2. Taps a star rating and short phrases ("chips") about what they liked or didn't. The rating card
+   is highlighted (badge, 1-2-3 steps, waving stars) and all chips are visible from the start,
+   before any star is tapped. "Write my review" explains what's missing (star or a pick) if tapped too early.
 3. Gets a draft review built only from their own choices (template composer in the browser;
    optional AI rewording with Claude if an API key is set). They can edit it or get another wording.
 4. **Post on Google** copies the text and opens Google's review box for that shop

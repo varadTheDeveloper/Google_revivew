@@ -170,6 +170,9 @@ textarea.note::placeholder{color:var(--ink-3)}
 
 .hidden{display:none!important}
 .reveal{animation:rise .45s ease both}
+.cta.dim{opacity:.55}
+.stars.shake{animation:shake .5s ease}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 
 /* ---------- footer ---------- */
 .foot{width:100%;text-align:center;animation:rise .7s .16s ease both}
@@ -236,7 +239,7 @@ textarea.note::placeholder{color:var(--ink-3)}
     <p class="tap-hint" id="tapHint"><span aria-hidden="true">👆</span> <span data-t="tapStars"></span></p>
     <div class="star-word" id="starWord" aria-live="polite"></div>
 
-    <div id="details" class="hidden">
+    <div id="details">
       <div id="catBlock">
         <div class="label"><span data-t="shoppedFor"></span> <span class="opt" data-t="optional"></span></div>
         <div class="chips" id="cats"></div>
