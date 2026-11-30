@@ -9,7 +9,7 @@
       step1: "Rate", step2: "Pick", step3: "Post on Google",
       tapStars: "Tap a star to start",
       needStar: "First tap a star to rate your visit",
-      needPick: "Pick at least one thing, or write a few words",
+      needPick: "Pick at least one thing you liked or didn't",
       stars: ["", "Poor", "Below average", "Okay", "Good", "Excellent"],
       shoppedFor: "What did you shop for?",
       optional: "(optional)",
@@ -17,8 +17,6 @@
       likedLow: "Anything that went well?",
       better: "What could be better?",
       anyImprove: "Anything we could do better?",
-      ownWords: "In your own words",
-      notePh: "Anything specific? e.g. what you bought, who helped you…",
       write: "Write my review",
       writing: "Writing your review…",
       yourReview: "Your review",
@@ -46,7 +44,7 @@
       step1: "Rating", step2: "Choose", step3: "Google par post",
       tapStars: "Shuru karne ke liye star tap karein",
       needStar: "Pehle star tap karke rating dein",
-      needPick: "Kam se kam ek cheez chunein, ya kuch shabd likhein",
+      needPick: "Kam se kam ek cheez chunein",
       stars: ["", "Kharab", "Theek nahi", "Theek-thaak", "Achha", "Bahut badhiya"],
       shoppedFor: "Aapne kya dekha / kharida?",
       optional: "(optional)",
@@ -54,8 +52,6 @@
       likedLow: "Kuch achha bhi laga?",
       better: "Kya behtar ho sakta hai?",
       anyImprove: "Kuch sudhaar ka suggestion?",
-      ownWords: "Apne shabdon mein",
-      notePh: "Kuch khaas? Jaise kya kharida, kisne help ki…",
       write: "Mera review likhein",
       writing: "Review likh rahe hain…",
       yourReview: "Aapka review",
@@ -170,7 +166,6 @@
 
   function translate() {
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
-    $("note").placeholder = (biz.notePlaceholder && (biz.notePlaceholder[S.lang] || biz.notePlaceholder.en)) || t("notePh");
     $("starWord").textContent = t("stars")[S.rating] || "";
     $("goodLabel").firstElementChild.textContent = S.rating && S.rating <= 2 ? t("likedLow") : t("liked");
     document.documentElement.lang = S.lang === "en" ? "en" : "hi";
@@ -273,7 +268,7 @@
 
   function updateWrite() {
     // The button stays tappable so it can tell the customer what's missing.
-    var ok = S.rating && (S.good.length || S.bad.length || $("note").value.trim());
+    var ok = S.rating && (S.good.length || S.bad.length);
     $("write").disabled = false;
     $("write").classList.toggle("dim", !ok);
     $("write").setAttribute("aria-disabled", ok ? "false" : "true");
@@ -362,7 +357,6 @@
 
   // ---------- events ----------
   function bind() {
-    $("note").addEventListener("input", function () { $("noteCount").textContent = this.value.length; updateWrite(); });
     $("showBad").addEventListener("click", function () { S.showBad = true; buildAspects(); });
     $("lang").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || b.dataset.l === S.lang) return;
@@ -377,7 +371,7 @@
         st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake");
         return toast(t("needStar"));
       }
-      if (!(S.good.length || S.bad.length || $("note").value.trim())) return toast(t("needPick"));
+      if (!(S.good.length || S.bad.length)) return toast(t("needPick"));
       S.variant = Math.floor(Math.random() * 100000); generate(true); }); // random start: two customers with the same taps get different wording
     $("again").addEventListener("click", function () { S.variant++; generate(); });
     $("draft").addEventListener("input", function () { S.dirty = true; countWords(); resetPost(); });
@@ -389,7 +383,7 @@
   function payload() {
     return {
       slug: slug, rating: S.rating, category: S.cat ? S.cat.id : "",
-      good: S.good.slice(), bad: S.bad.slice(), note: $("note").value.trim(),
+      good: S.good.slice(), bad: S.bad.slice(), note: "", // no free-text box: customers write their own words on Google itself
       lang: S.lang, variant: S.variant
     };
   }

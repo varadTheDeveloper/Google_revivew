@@ -8,7 +8,10 @@
   "reviewUrl": "",
   "googlePlaceId": "",
   "_reviewLinkNote": "EXAMPLE ONLY. Put the real Place ID here (npm run placeid -- \"<maps share link>\") and note where it came from.",
-  "poweredBy": { "label": "", "url": "" },
+  "poweredBy": {
+    "label": "",
+    "url": ""
+  },
   "contact": {
     "phone": "+919800000000",
     "whatsapp": "919800000000",
@@ -19,29 +22,81 @@
     "mapsUrl": "",
     "address": "Shop 1, Example Road, Pune 411001"
   },
-  "map": { "query": "Example Sweets & Snacks, Example Road, Pune", "zoom": 16 },
+  "map": {
+    "query": "Example Sweets & Snacks, Example Road, Pune",
+    "zoom": 16
+  },
   "sections": [
     {
       "eyebrow": "About us",
       "title": "Fresh sweets every morning",
-      "paragraphs": ["Only write things the shop owner has confirmed."]
+      "paragraphs": [
+        "Only write things the shop owner has confirmed."
+      ]
     }
   ],
   "categories": [
-    { "id": "sweets", "label": "Sweets", "good": ["Fresh sweets", "Not too sugary"], "bad": ["Some items sold out"] },
-    { "id": "snacks", "label": "Snacks", "good": ["Crispy and fresh", "Good portion size"], "bad": ["A bit oily"] }
+    {
+      "id": "sweets",
+      "label": "Sweets",
+      "good": [
+        "Fresh sweets",
+        "Not too sugary"
+      ],
+      "bad": [
+        "Some items sold out"
+      ]
+    },
+    {
+      "id": "snacks",
+      "label": "Snacks",
+      "good": [
+        "Crispy and fresh",
+        "Good portion size"
+      ],
+      "bad": [
+        "A bit oily"
+      ]
+    }
   ],
   "general": {
-    "good": ["Friendly staff", "Fair prices", "Quick service", "Clean shop"],
-    "bad": ["Long wait", "Prices weren't clear"]
+    "good": [
+      "Friendly staff",
+      "Fair prices",
+      "Quick service",
+      "Clean shop"
+    ],
+    "bad": [
+      "Long wait",
+      "Prices weren't clear"
+    ]
   },
   "closers": {
-    "en": { "high": ["Would recommend."], "mid": ["Overall it was okay."], "low": ["Hope they improve this."] },
-    "hinglish": { "high": ["Zaroor recommend karenge."], "mid": ["Overall theek tha."], "low": ["Umeed hai isme sudhaar hoga."] }
+    "en": {
+      "high": [
+        "Would recommend."
+      ],
+      "mid": [
+        "Overall it was okay."
+      ],
+      "low": [
+        "Hope they improve this."
+      ]
+    },
+    "hinglish": {
+      "high": [
+        "Zaroor recommend karenge."
+      ],
+      "mid": [
+        "Overall theek tha."
+      ],
+      "low": [
+        "Umeed hai isme sudhaar hoga."
+      ]
+    }
   },
-  "notePlaceholder": {
-    "en": "Anything else you'd like to mention?",
-    "hinglish": "Aur kuch batana chahenge?"
-  },
-  "languages": ["en", "hinglish"]
+  "languages": [
+    "en",
+    "hinglish"
+  ]
 }
