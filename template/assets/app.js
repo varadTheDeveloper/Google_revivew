@@ -9,6 +9,7 @@
       tapStars: "Tap a star to start",
       pickHint: "Tap a star and what you liked. Your review appears below.",
       ready: "Your review is ready",
+      direct: "Write my own review on Google",
       stars: ["", "Poor", "Below average", "Okay", "Good", "Excellent"],
       shoppedFor: "What did you shop for?",
       optional: "(optional)",
@@ -42,6 +43,7 @@
       tapStars: "Shuru karne ke liye star tap karein",
       pickHint: "Star aur pasand ki cheez tap karein. Review neeche ban jayega.",
       ready: "Aapka review taiyaar hai",
+      direct: "Khud Google par review likhein",
       stars: ["", "Kharab", "Theek nahi", "Theek-thaak", "Achha", "Bahut badhiya"],
       shoppedFor: "Aapne kya dekha / kharida?",
       optional: "(optional)",
@@ -128,6 +130,7 @@
 
     reviewUrl = biz.reviewUrl || (biz.googlePlaceId ? "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(biz.googlePlaceId) : "");
     $("post").href = reviewUrl || "#";
+    if (reviewUrl) { $("direct").href = reviewUrl; $("direct").hidden = false; } // skip the draft: straight to Google's review box
     if (!reviewUrl) {
       $("setup").classList.remove("hidden");
       $("setup").innerHTML = "<b>Setup needed:</b> add <code>googlePlaceId</code> or <code>reviewUrl</code> to <code>businesses/" + slug + ".json</code>. Until then, posting only copies the text.";

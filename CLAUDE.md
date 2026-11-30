@@ -34,6 +34,8 @@ admin, activate the card with **Custom page (C)** and the C site's link.
    from their choices (template composer in the browser; optional AI rewording with Claude if an
    API key is set), and rewrites when they change a pick or language, unless they edited it.
    A floating "Your review is ready ↓" button appears until the draft is on screen.
+   Customers who don't want a draft tap "Write my own review on Google" (right under the stars),
+   which opens Google's review box directly and copies nothing.
 4. **Post on Google** copies the text and opens Google's review box for that shop
    (`https://search.google.com/local/writereview?placeid=<Place ID>`). They paste and post.
 5. Below: WhatsApp, Call, Instagram, Facebook, website, Save contact, address, embedded map,
